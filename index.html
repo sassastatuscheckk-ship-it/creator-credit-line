@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator credit line: name saved videos so you never lose the source</title>
+<meta name="description" content="Free tool that builds a tidy file name and a credit line for a saved picture or video.">
+<style>body{font-family:'Segoe UI',Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px 18px 60px;line-height:1.6;color:#1d2733;background:#fbfcfe}h1{line-height:1.2;color:#a3122e}h2{color:#a3122e;margin-top:1.8em}label{display:block;margin:10px 0 2px;font-weight:600}input,select{font:inherit;padding:8px;width:100%;box-sizing:border-box;border:1px solid #a9b4c0;border-radius:6px}input[type=checkbox]{width:auto}button{font:inherit;padding:9px 16px;margin:12px 8px 0 0;border:0;border-radius:6px;background:#a3122e;color:#fff;cursor:pointer}.box{background:#fff;border:1px solid #d5dce4;border-left:5px solid #a3122e;border-radius:6px;padding:12px 16px;margin:16px 0;white-space:pre-line;overflow-wrap:anywhere}footer{margin-top:3em;border-top:1px solid #d5dce4;padding-top:12px;font-size:.92em;color:#4b5763}</style>
+</head>
+<body>
+<h1>Creator credit line</h1>
+<p>A saved picture or video called <em>video(14).mp4</em> tells you nothing a month later. This tool builds a file name that keeps the creator and the date, plus a credit line you can keep in your notes. Nothing you type leaves this page.</p>
+<label for="who">Creator name or handle</label><input id="who" autocomplete="off">
+<label for="what">What it shows</label><input id="what" autocomplete="off" placeholder="for example: paper lantern steps">
+<label for="date">Date you saved it</label><input id="date" type="date">
+<label for="url">Link to the original post</label><input id="url" autocomplete="off">
+<label for="ok">Permission</label><select id="ok"><option value="private">Personal reference only</option><option value="asked">Asked, waiting for an answer</option><option value="yes">Creator said yes in writing</option><option value="own">It is my own work</option></select>
+<button id="copy">Copy result</button>
+<div class="box" id="out" aria-live="polite"></div>
+<h2>What a credit line does and does not do</h2>
+<ul><li>It helps you find the creator again and thank them properly.</li><li>It is not permission. Giving credit does not by itself allow you to repost someone's work.</li><li>Keep the message in which the creator said yes, not only a note that they did.</li></ul>
+<footer><p>For the background, read <a href="https://save-clipz.com/is-it-legal-to-download-pinterest-videos/">is it legal to download Pinterest videos</a> on SaveClipz, the site this tool was made for. SaveClipz is not connected to Pinterest. This page is general information, not legal advice. Made with the help of AI.</p></footer>
+<script>
+function slug(s){return s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/,"")}
+var NOTE={private:"For personal reference only. Do not repost.",asked:"Permission asked, no answer yet. Do not repost.",yes:"Creator gave written permission. Keep that message.",own:"My own work."};
+function build(o){
+  var parts=[o.date,slug(o.who),slug(o.what)].filter(Boolean);
+  if(!slug(o.who)&&!slug(o.what))return"Fill in the creator or what it shows to begin.";
+  return"File name:\n"+parts.join("_")+"\n\nCredit line:\n"+(o.what.trim()||"Untitled")+" by "+(o.who.trim()||"unknown creator (find the original post first)")+(o.date?", saved "+o.date:"")+(o.url.trim()?"\nOriginal: "+o.url.trim():"")+"\n"+NOTE[o.ok];
+}
+if(typeof document!=="undefined"){
+  var g=function(i){return document.getElementById(i)},ids=["who","what","date","url","ok"],get=function(){var o={};ids.forEach(function(i){o[i]=g(i).value});return build(o)},draw=function(){g("out").textContent=get()};
+  ids.forEach(function(i){g(i).addEventListener("input",draw)});
+  g("copy").onclick=function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(get()).then(function(){g("copy").textContent="Copied";setTimeout(function(){g("copy").textContent="Copy result"},1500)})};
+  draw();
+}
+</script>
+</body>
+</html>
